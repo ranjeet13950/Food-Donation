@@ -8,7 +8,7 @@ const Banner = () => {
       className="hero min-h-screen"
       style={{
         backgroundImage:
-          "url(https://i.ibb.co/hFx06VC2/pexels-julia-m-cameron-6994806.jpg)",
+          "url(/banner_bg.png)",
       }}
     >
       <div className="hero-overlay"></div>
@@ -31,33 +31,43 @@ const Banner = () => {
           </motion.h1>
           <motion.p
             className="mb-5"
-            
 
-            initial={{opacity:0,y:50}}
-            animate={{opacity:1,y:0}}
-            transition={{duration:2, ease:'easeOut'}}
-          
+
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 2, ease: 'easeOut' }}
+
           >
             Share your surplus food with those who neees it most. Together, we
             can build a community where no one sleeps hungry.
           </motion.p>
           <motion.div
-          initial={{opacity:0,y:50}}
-            animate={{opacity:1,y:0}}
-            transition={{duration:3, ease:'easeOut'}}
-          className="flex items-center justify-center gap-2">
-            <Link
-              className="border px-3 py-2 hover:primary"
-              to={"/avlailablefood"}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 3, ease: 'easeOut' }}
+            className="flex items-center justify-center gap-4">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              Explore Food
-            </Link>
-            <Link
-              className="border primary px-3 py-2 hover:bg-none"
-              to={"/addfood"}
+              <Link
+                className="border-2 border-white px-6 py-3 rounded-full font-bold text-white hover:bg-white hover:text-[#2E7D32] transition-colors duration-300"
+                to={"/avlailablefood"}
+              >
+                Explore Food
+              </Link>
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              Donate Food
-            </Link>
+              <Link
+                className="bg-[#2E7D32] border-2 border-[#2E7D32] px-6 py-3 rounded-full font-bold text-white hover:bg-[#1b5e20] hover:border-[#1b5e20] transition-colors duration-300 shadow-lg"
+                to={"/addfood"}
+              >
+                Donate Food
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </div>

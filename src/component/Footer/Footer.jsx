@@ -1,75 +1,128 @@
 import React from "react";
 import {
   FaFacebook,
-  FaInstagramSquare,
+  FaInstagram,
   FaLinkedin,
+  FaTwitter,
   FaPhone,
+  FaMapMarkerAlt,
+  FaEnvelope,
 } from "react-icons/fa";
-import { FaLocationDot } from "react-icons/fa6";
-import { IoMdMail } from "react-icons/io";
 import { Link } from "react-router";
+import { motion } from "motion/react";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  const socialLinks = [
+    { icon: <FaFacebook />, href: "#", color: "hover:text-blue-500" },
+    { icon: <FaInstagram />, href: "#", color: "hover:text-pink-500" },
+    { icon: <FaLinkedin />, href: "#", color: "hover:text-blue-700" },
+    { icon: <FaTwitter />, href: "#", color: "hover:text-blue-400" },
+  ];
+
   return (
-    <div className="bg-neutral w-full">
-      <footer className=" w-full px-2 md:px-0 md:w-11/12 md:mx-auto text-neutral-content p-10 flex flex-col md:flex-row md:items-center gap-2 justify-between">
-        {/* logo */}
-        <div className="space-y-2">
-          <Link to={"/"} className="flex items-center  justify-start ">
-            
-              <h1 className="text-2xl font-bold italic">Share<span className="text-orange-300 text-2xl md:text-3xl">Bite</span>{" "}</h1>
-            
+    <footer className="bg-gray-900 text-gray-300 pt-16 pb-8">
+      <div className="responsive grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        {/* Brand Section */}
+        <div className="space-y-4">
+          <Link to={"/"} className="flex items-center gap-2 group">
+            <h1 className="text-3xl font-bold italic text-white">
+              Share<span className="text-[#2E7D32]">Bite</span>
+            </h1>
           </Link>
-
-          <small>
-            © {new Date().getFullYear()} ShareBite. All rights reserved.
-          </small>
-        </div>
-
-        {/* contract information */}
-
-        <div className="md:space-y-2">
-          <div className="flex items-center gap-1 font-bold text-lg">
-            <FaPhone></FaPhone>
-            <p>+880 1918513419</p>
-          </div>
-
-          <div className="flex items-center gap-1 font-bold text-lg">
-            <IoMdMail />
-            <p>imranfaraji880@gmail.com</p>
-          </div>
-
-          <div className="flex items-center gap-1 font-bold text-lg">
-            <FaLocationDot />
-            <p>Pro. 3 no. word, Borhanuddin Bhola.</p>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Join our mission to reduce food waste and help those in need.
+            Together, we can create a world where no one goes hungry.
+          </p>
+          <div className="flex gap-4 pt-2">
+            {socialLinks.map((social, index) => (
+              <motion.a
+                key={index}
+                whileHover={{ y: -3, scale: 1.1 }}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                className={`text-xl transition-colors duration-300 ${social.color}`}
+              >
+                {social.icon}
+              </motion.a>
+            ))}
           </div>
         </div>
 
-        {/* social icon */}
-
+        {/* Quick Links */}
         <div>
-          <h1 className="text-xl font-bold italic">Follow us on.</h1>
+          <h3 className="text-white font-bold text-lg mb-6 border-b-2 border-[#2E7D32] w-fit pb-1">
+            Quick Links
+          </h3>
+          <ul className="space-y-3">
+            {["Home", "Available Foods", "Add Food", "Blogs"].map((item, index) => (
+              <li key={index}>
+                <Link
+                  to={item === "Home" ? "/" : `/${item.toLowerCase().replace(" ", "")}`}
+                  className="hover:text-[#2E7D32] transition-colors duration-200 flex items-center gap-2"
+                >
+                  <span className="text-[#2E7D32] text-xs">●</span> {item}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div className="flex items-center gap-2 mt-2">
-            <a
-              target="_blank"
-              href="https://www.facebook.com/imranhosen.borhany"
+        {/* Contact Info */}
+        <div>
+          <h3 className="text-white font-bold text-lg mb-6 border-b-2 border-[#2E7D32] w-fit pb-1">
+            Contact Us
+          </h3>
+          <ul className="space-y-4">
+            <li className="flex items-start gap-3">
+              <FaMapMarkerAlt className="text-[#2E7D32] mt-1 text-lg" />
+              <span>Greater Noida, Uttar Pradesh, India</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <FaPhone className="text-[#2E7D32] text-lg" />
+              <span>+91 9113191992</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <FaEnvelope className="text-[#2E7D32] text-lg" />
+              <span>kumarranjeet13950@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Newsletter */}
+        <div>
+          <h3 className="text-white font-bold text-lg mb-6 border-b-2 border-[#2E7D32] w-fit pb-1">
+            Newsletter
+          </h3>
+          <p className="text-sm text-gray-400 mb-4">
+            Subscribe to get updates on new food listings and community stories.
+          </p>
+          <div className="flex flex-col gap-3">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="input input-bordered w-full bg-gray-800 border-gray-700 focus:border-[#2E7D32] focus:outline-none text-white"
+            />
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="btn bg-[#2E7D32] hover:bg-[#1b5e20] text-white border-none w-full"
             >
-              <FaFacebook />
-            </a>
-            <a target="_blank" href="https://www.instagram.com/imran_2k20/">
-              <FaInstagramSquare />
-            </a>
-            <a
-              target="_blank"
-              href="https://www.linkedin.com/in/imran-hosen-a4814b363/"
-            >
-              <FaLinkedin />
-            </a>
+              Subscribe
+            </motion.button>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="border-t border-gray-800 pt-8 mt-8 text-center">
+        <p className="text-sm text-gray-500">
+          © {currentYear} <span className="text-white font-semibold">ShareBite</span>. All rights reserved.
+        </p>
+      </div>
+    </footer>
   );
 };
 
